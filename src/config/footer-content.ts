@@ -210,11 +210,7 @@ export type FooterNavGroup = {
 /** Production footer nav — שירותי הובלה group includes two extra footer-only links */
 export const footerAboutInfoLinks: FooterLinkItem[] = [
   { label: "אודות אקספרס הובלות", href: "/about-us" },
-  {
-    label: "חברת הובלות מומלצת בירושלים",
-    href: "/מוביל-בירושלים-והסביבה/",
-  },
-  { label: "מוביל בירושלים והסביבה", href: "/מוביל-בירושלים-והסביבה" },
+  { label: "מוביל בירושלים והסביבה", href: "/מוביל-בירושלים-והסביבה/" },
   { label: "שאלות נפוצות", href: "/שאלות-נפוצות" },
 ];
 
@@ -228,7 +224,6 @@ export const footerServicesLinks: FooterLinkItem[] = [
   { label: "הובלת משטחים בירושלים", href: "/הובלת-משטחים-בירושלים" },
   { label: "הובלות משרדים בירושלים", href: "/הובלות-משרדים-בירושלים" },
   { label: "שירותי אריזה בירושלים", href: "/חברת-אריזה-והובלה-בירושלים/" },
-  { label: "מוביל בירושלים והסביבה", href: "/מוביל-בירושלים-והסביבה" },
   { label: "הובלת דירה מירושלים", href: "/הובלת-דירה-מירושלים" },
 ];
 
