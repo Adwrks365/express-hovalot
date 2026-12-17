@@ -35,6 +35,7 @@ import type { Block, CtaKind, HeroModel, PageModel } from "@/lib/redesign/blocks
 import { AccessibilityStatementAddendum } from "@/components/accessibility/AccessibilityStatementAddendum";
 import { RelatedServicesHub } from "@/components/internal/RelatedServicesHub";
 import { PopupPageRegistrar } from "@/components/popups/PopupPageRegistrar";
+import { PricingPageSupplement } from "@/components/seo/PricingPageSupplement";
 import { normalizePathname } from "@/lib/paths";
 import { composePage } from "@/lib/redesign/compose";
 import { normalizeHeadingLevels } from "@/lib/redesign/heading-levels";
@@ -359,6 +360,7 @@ export function RedesignPageRenderer({ record }: { record: ContentRecord }) {
         }
       />
       {assignTones(blocks).map((t, i) => renderBlock(t, i, archetype === "legal", quiet.has(i)))}
+      {normalizePathname(record.path) === "/מחירי-הובלת-דירות" ? <PricingPageSupplement /> : null}
       {record.path === "/accessibility-statement" ? <AccessibilityStatementAddendum /> : null}
       {archetype === "service" ||
       archetype === "area" ||
