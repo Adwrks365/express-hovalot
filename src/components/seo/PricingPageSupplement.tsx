@@ -1,74 +1,43 @@
 import { RedesignSection } from "@/components/redesign/Section";
 import { RichContent } from "@/components/redesign/RichContent";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/constants";
 import type { RichBlock } from "@/lib/redesign/types";
 
-const CHECKLIST_BODY: RichBlock[] = [
+/** One supplement block — avoids repeating factor lists and service hubs already on the pricing page. */
+const BODY: RichBlock[] = [
   {
     kind: "h",
     level: 2,
-    html: "מה כדאי לוודא בהצעת מחיר בכתב?",
+    html: "אומדן במחירון מול הסכמה לפני יום המעבר",
     as: 2,
   },
   {
     kind: "p",
-    html: "<p>טווחי המחיר בעמוד זה הם אומדן בלבד. לפני יום המעבר, ודאו שההצעה הטלפונית או הכתובה מפרטת את מה שקובע את העלות הסופית — בלי התחייבות למחיר שלא אושר מראש.</p>",
+    html: "<p>הטבלה והמחשבון בעמוד זה נותנים <strong>אומדן בלבד</strong>. המחיר שיחול ביום המעבר נקבע רק אחרי שמסכמים יחד על היקף העבודה — בדרך כלל בשיחה או דרך הטופס — ולא בהכרח כמסמך כתוב נפרד.</p>",
   },
   {
     kind: "list",
     ordered: false,
     items: [
-      "גודל הדירה או היקף התכולה, ומספר סבלים וסוג משאית שתוכננו.",
-      "קומות, מעלית, גישה לחניה וצורך במנוף — במיוחד בבניינים ישנים בירושלים.",
-      "האם כלולים פירוק והרכבה, אריזה, או אחסון זמני בין פינוי לכניסה.",
-      "ביטוח תכולה: מה מכוסה ובאילו תנאים (לפני חתימה על טופס מסירה).",
-      "תאריך ושעת ההובלה, ומה קורה בשינוי מועד או עיכוב בגישה.",
+      "לפני אישור: לשאול מה <strong>כלול</strong> במחיר ומה נחשב תוספת (למשל זמן המתנה, מנוף או יעד מחוץ לירושלים).",
+      "אם התיאום בטלפון שונה מהאומדן — לעדכן את ההצעה לפני יום המעבר, ולא להסתמך על מספר שלא אושר.",
+      "לנושאי אחריות על תכולה וביטוח: לברר מול נציג השירות מה מקובל אצלכם — אין כאן פירוט תנאי כיסוי.",
     ],
   },
   {
     kind: "p",
-    html: '<p>רוצים לפרט את המעבר מראש? מלאו את <a href="/הצעת-מחיר/">טופס הצעת המחיר</a> או התקשרו <a href="tel:0525005573">052-500-55-73</a>. שאלות נפוצות על תהליך ההובלה מרוכזות ב<a href="/שאלות-נפוצות/">עמוד השאלות והתשובות</a>.</p>',
+    html: `<p>יש פער בין פינוי הדירה לכניסה? ראו <a href="/אחסון-תכולה-לטווח-קצר/">אחסון תכולה לטווח קצר</a>. לפרטים מראש: <a href="/הצעת-מחיר/">טופס הצעת מחיר</a> או <a href="tel:${PHONE_TEL}">${PHONE_DISPLAY}</a>.</p>`,
   },
 ];
 
-const RELATED_SERVICES_BODY: RichBlock[] = [
-  {
-    kind: "h",
-    level: 2,
-    html: "מחירון דירה לצד משרדים ואחסון",
-    as: 2,
-  },
-  {
-    kind: "p",
-    html: "<p>לא כל מעבר הוא דירה סטנדרטית. כשיש פער בין יציאה לכניסה, או כשמדובר במעבר משרד, העלות נבנית משילוב שירותים — ולכן שווה לבקש הצעה אחת שמכסה את כל הצרכים.</p>",
-  },
-  {
-    kind: "list",
-    ordered: false,
-    items: [
-      '<a href="/הובלות-משרדים-בירושלים/">הובלות משרדים בירושלים</a> — תכנון מעבר עסקי, ציוד וריהוט משרדי.',
-      '<a href="/אחסון-תכולה-לטווח-קצר/">אחסון תכולה לטווח קצר</a> כשהדירה החדשה עדיין לא מוכנה.',
-      '<a href="/חברת-אריזה-והובלה-בירושלים/">אריזה והובלה</a> כשצריך לשלב הכנה לפני יום המעבר.',
-    ],
-  },
-];
-
-function SupplementSection({ blocks, tone }: { blocks: RichBlock[]; tone: "white" | "mist" }) {
-  return (
-    <RedesignSection tone={tone} kind="pricing-supplement" pad="compact">
-      <ScrollReveal>
-        <RichContent blocks={blocks} />
-      </ScrollReveal>
-    </RedesignSection>
-  );
-}
-
-/** Phase 6 — factual pricing-page supplement (no new prices or testimonials). */
+/** Phase 6 — pricing-page supplement (no new prices; no coverage promises). */
 export function PricingPageSupplement() {
   return (
-    <>
-      <SupplementSection blocks={CHECKLIST_BODY} tone="mist" />
-      <SupplementSection blocks={RELATED_SERVICES_BODY} tone="white" />
-    </>
+    <RedesignSection tone="mist" kind="pricing-supplement" pad="compact">
+      <ScrollReveal>
+        <RichContent blocks={BODY} />
+      </ScrollReveal>
+    </RedesignSection>
   );
 }

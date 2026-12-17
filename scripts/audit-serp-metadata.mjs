@@ -1,6 +1,7 @@
 /**
  * SEO audit: title, description, canonical, favicon, robots from SSR HTML.
  */
+import fs from "node:fs";
 import * as cheerio from "cheerio";
 import {
   PROD,
@@ -73,7 +74,8 @@ function parseHead(html, requestPath) {
 async function main() {
   const generated = new Date().toISOString();
   const content = getAllContentPaths();
-  const csvRows = parsePositionCsv(defaultCsvPath());
+  const positionCsvPath = defaultCsvPath();
+  const csvRows = parsePositionCsv(positionCsvPath);
   const SKIP_PATHS = new Set(["/שגיאה-404-1/", "/שגיאה-404-2/"]);
   const priorityPaths = new Set([
     ...csvRows.filter((r) => r.path).map((r) => r.path),
@@ -117,6 +119,9 @@ async function main() {
   const homeHead = homepage.status === 200 ? parseHead(homepage.html, "/") : null;
 
   const summary = {
+    positionCsvPath,
+    positionCsvPresent: fs.existsSync(positionCsvPath),
+    csvKeywordPaths: csvRows.filter((r) => r.path).length,
     pagesChecked: results.length,
     missingTitle: results.filter((r) => r.head?.issues?.includes("missing_title")).length,
     missingDescription: results.filter((r) => r.head?.issues?.includes("missing_description")).length,
