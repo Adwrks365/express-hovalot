@@ -14,7 +14,7 @@
 | **תאריך ביצוע** | 17 בדצמבר 2026 (Asia/Jerusalem) |
 | **Phase 6 / PR #7** | ממוזג ל-`main` — commit `64982b411831b77150994b44f024a00378d8a93c` (17.12.2026 ~09:48 IST) |
 | **מחירון בפרודקשן** | `/מחירי-הובלת-דירות/` + `PricingPageSupplement` — **בקשת בעלים לאינדוקס מחדש** (GSC URL Inspection) |
-| **Phase 7 PR** | Draft — ענף `seo/week69-phase7` (meta CTR + hub פנימי, 3 דפים) |
+| **Phase 7 PR** | Draft [#8](https://github.com/Adwrks365/express-hovalot/pull/8) — ענף `cursor/seo-week69-phase7-fb4f` |
 | **בדיקה הבאה** | **24.12.2026** |
 
 ---
