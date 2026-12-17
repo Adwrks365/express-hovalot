@@ -95,6 +95,12 @@ function parseCsvLine(line) {
 }
 
 export function parsePositionCsv(csvPath) {
+  if (!csvPath || !fs.existsSync(csvPath)) {
+    console.warn(
+      `position-tracking CSV not found${csvPath ? ` at ${csvPath}` : ""}; continuing with url-contract paths only`,
+    );
+    return [];
+  }
   const raw = fs.readFileSync(csvPath, "utf8");
   const lines = raw.trim().split(/\r?\n/).slice(1);
   const rows = [];
