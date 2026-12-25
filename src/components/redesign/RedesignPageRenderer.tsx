@@ -36,6 +36,12 @@ import { AccessibilityStatementAddendum } from "@/components/accessibility/Acces
 import { RelatedServicesHub } from "@/components/internal/RelatedServicesHub";
 import { PopupPageRegistrar } from "@/components/popups/PopupPageRegistrar";
 import { PricingPageSupplement } from "@/components/seo/PricingPageSupplement";
+import {
+  ApartmentMoveJerusalemSupplement,
+  JerusalemMoveGuideSupplement,
+  ShortTermStorageSupplement,
+  StorageJerusalemHubSupplement,
+} from "@/components/seo/Week70PageSupplements";
 import { normalizePathname } from "@/lib/paths";
 import { composePage } from "@/lib/redesign/compose";
 import { normalizeHeadingLevels } from "@/lib/redesign/heading-levels";
@@ -361,11 +367,16 @@ export function RedesignPageRenderer({ record }: { record: ContentRecord }) {
       />
       {assignTones(blocks).map((t, i) => renderBlock(t, i, archetype === "legal", quiet.has(i)))}
       {normalizePathname(record.path) === "/מחירי-הובלת-דירות" ? <PricingPageSupplement /> : null}
+      {normalizePathname(record.path) === "/אחסון-תכולה-בירושלים" ? <StorageJerusalemHubSupplement /> : null}
+      {normalizePathname(record.path) === "/אחסון-תכולה-לטווח-קצר" ? <ShortTermStorageSupplement /> : null}
+      {normalizePathname(record.path) === "/מדריך-מעבר-דירה-ירושלים" ? <JerusalemMoveGuideSupplement /> : null}
+      {normalizePathname(record.path) === "/הובלת-דירה-בירושלים" ? <ApartmentMoveJerusalemSupplement /> : null}
       {record.path === "/accessibility-statement" ? <AccessibilityStatementAddendum /> : null}
       {archetype === "service" ||
       archetype === "area" ||
       archetype === "storage" ||
-      normalizePathname(record.path) === "/מחירי-הובלת-דירות" ? (
+      normalizePathname(record.path) === "/מחירי-הובלת-דירות" ||
+      normalizePathname(record.path) === "/מדריך-מעבר-דירה-ירושלים" ? (
         <RelatedServicesHub path={record.path} />
       ) : null}
       {showConversion ? <RedesignConversion title={conversion.title} text={conversion.text} body={conversion.body} /> : null}
