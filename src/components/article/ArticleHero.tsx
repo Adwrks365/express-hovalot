@@ -68,7 +68,7 @@ export function ArticleHero({
           </div>
           {featuredImage ? (
             <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-brand-800 shadow-elevated ring-1 ring-white/15">
-              <Image src={featuredImage} alt="" fill preload className="object-cover" sizes="(max-width: 1024px) 92vw, 460px" />
+              <Image src={featuredImage} alt={title} fill preload className="object-cover" sizes="(max-width: 1024px) 92vw, 460px" />
             </div>
           ) : null}
         </div>

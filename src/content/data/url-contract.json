@@ -1,6 +1,6 @@
 {
   "generated": "2026-10-06T09:30:53.984Z",
-  "preserveExact": 71,
+  "preserveExact": 72,
   "redirectRules": 3,
   "items": [
     {
@@ -739,6 +739,16 @@
       "expectedStatus": 200,
       "expectedIndexability": "indexable",
       "expectedCanonical": "https://express-hovalot.co.il/הדירה-החדשה-לא-מוכנה-הובלה-ואחסון-תכולה-בירושלים/",
+      "contentType": "post",
+      "redirectRequirement": "Preserve trailing-slash 301 if non-canonical variant requested",
+      "notes": "New weekly SEO article — sitemap member"
+    },
+    {
+      "oldUrl": "https://express-hovalot.co.il/הובלת-משטחים-לעסקים-איסוף-שינוע-ואחסון/",
+      "requiredNewPath": "/הובלת-משטחים-לעסקים-איסוף-שינוע-ואחסון",
+      "expectedStatus": 200,
+      "expectedIndexability": "indexable",
+      "expectedCanonical": "https://express-hovalot.co.il/הובלת-משטחים-לעסקים-איסוף-שינוע-ואחסון/",
       "contentType": "post",
       "redirectRequirement": "Preserve trailing-slash 301 if non-canonical variant requested",
       "notes": "New weekly SEO article — sitemap member"
